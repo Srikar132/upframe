@@ -1,12 +1,12 @@
 "use client";
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button } from "@/components/ui/button";
 import CustomButton from "@/components/ui/custom-button";
+import { useLenis } from "@/providers/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
@@ -27,40 +27,40 @@ const services: Service[] = [
     {
         title: "Brand Identity",
         description:
-            "Crafting legendary visual stories that define your market presence with premium aesthetics.",
+            "A full visual identity — logo, colours and type — that makes your product look established from day one.",
         image: "/services/brand-design.png",
-        href: "/services/brand-identity",
+        href: "#contact",
         className: "md:row-span-2",
     },
     {
-        title: "Technology Start-up Branding",
+        title: "Startup Websites & Apps",
         description:
-            "Your product may be groundbreaking, but without a strong brand it risks getting lost in the noise.",
+            "A great product still gets ignored without a solid site. We build fast, modern web apps that make early-stage startups look ready.",
         image: "/services/startup-branding.png",
-        href: "/services/startup-branding",
+        href: "#contact",
         className: "md:col-span-1 lg:col-span-2",
         horizontal: true,
     },
     {
         title: "Digital Marketing Campaigns",
         description:
-            "Campaigns that capture attention, spark action, and convert with precision.",
+            "Campaigns built on what we'd actually click — clear, honest and made to convert.",
         image: "/services/strategy.png",
-        href: "/services/digital-marketing",
+        href: "#contact",
     },
     {
-        title: "AI Technology Implementation",
+        title: "AI Integrations",
         description:
-            "AI has the power to transform your business — but only when implemented the right way.",
+            "We're engineers first. We wire in AI where it genuinely helps, and skip it where it's just hype.",
         image: "/services/web-apps.png",
-        href: "/services/ai-technology",
+        href: "#contact",
     },
     {
-        title: "Data Security Technology",
+        title: "Data Security",
         description:
-            "Robust protection against threats, breaches, and vulnerabilities for your business.",
+            "Sensible, solid protection for your data and your users — built in from the start, not bolted on later.",
         image: "/services/ux-design.png",
-        href: "/services/data-security",
+        href: "#contact",
         className: "md:col-span-2 lg:col-span-3",
         horizontal: true,
     },
@@ -77,7 +77,7 @@ const ServiceCard = ({
     const { title, description, image, href, className, horizontal } = service;
 
     return (
-        <Link
+        <a
             href={href}
             className={cn(
                 "service-card group relative block overflow-hidden rounded-[2rem] opacity-0",
@@ -145,7 +145,7 @@ const ServiceCard = ({
                     />
                 </div>
             </div>
-        </Link>
+        </a>
     );
 };
 
@@ -153,6 +153,7 @@ const ServiceCard = ({
 const OurServices = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
+    const lenis = useLenis();
 
     useGSAP(
         () => {
@@ -180,18 +181,23 @@ const OurServices = () => {
     );
 
     return (
-        <section ref={sectionRef} className="section common-padding w-full max-w-7xl mx-auto">
+        <section id="services" ref={sectionRef} className="section common-padding w-full max-w-7xl mx-auto">
             {/* Header */}
             <div className="section-header">
                 <div className="flex flex-col gap-2">
                     <div className="header-label">Our Services</div>
                     <h4 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground">
-                        Explore the amazing{" "}
+                        Everything we can{" "}
                         <br className="hidden md:block" />
-                        digital services
+                        build for you
                     </h4>
                 </div>
-                <CustomButton className="self-start md:self-auto">See All Projects</CustomButton>
+                <CustomButton
+                    className="self-start md:self-auto"
+                    onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}
+                >
+                    Start a Project
+                </CustomButton>
             </div>
 
             {/* Bento Grid */}

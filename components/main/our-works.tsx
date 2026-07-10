@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CustomButton from "../ui/custom-button";
 import { Badge } from "@/components/ui/badge";
+import { useLenis } from "@/providers/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
@@ -128,6 +129,7 @@ const ProjectCard = ({
 const OurWorks = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const gridRef = useRef<HTMLDivElement>(null);
+    const lenis = useLenis();
 
     useGSAP(
         () => {
@@ -176,19 +178,22 @@ const OurWorks = () => {
     );
 
     return (
-        <section ref={sectionRef} className="section common-padding w-full max-w-7xl mx-auto">
+        <section id="portfolio" ref={sectionRef} className="section common-padding w-full max-w-7xl mx-auto">
             {/* Header */}
             <div className="section-header">
                 <div className="flex flex-col gap-2">
-                    <div className="header-label">Our Portfolio</div>
+                    <div className="header-label">Our Work</div>
                     <h4 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground">
-                        Explore the amazing{" "}
+                        Real projects, live{" "}
                         <br className="hidden md:block" />
-                        projects we have done
+                        for real clients
                     </h4>
                 </div>
-                <CustomButton className="self-start md:self-auto">
-                    See All Projects
+                <CustomButton
+                    className="self-start md:self-auto"
+                    onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}
+                >
+                    Start a Project
                 </CustomButton>
             </div>
 

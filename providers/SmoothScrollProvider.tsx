@@ -14,7 +14,7 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
-    const l = new Lenis({ 
+    const l = new Lenis({
       duration: 1.5,
       easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)), // Stronger exponential easing
       orientation: 'vertical',
@@ -22,6 +22,7 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
       smoothWheel: true,
       wheelMultiplier: 1.1,
       touchMultiplier: 2,
+      anchors: { offset: -120 }, // smooth-scroll in-page #links, clearing the fixed navbar
     });
     setLenis(l);
 

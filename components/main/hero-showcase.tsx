@@ -71,11 +71,11 @@ const HeroShowcase = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[70svh] md:h-screen w-full overflow-hidden bg-muted flex flex-col items-center justify-center gap-12 md:gap-16 py-16 md:py-0"
+      className="relative min-h-[70svh] md:min-h-[100svh] w-full overflow-hidden bg-muted flex flex-col items-center justify-center gap-12 md:gap-16 py-16 md:py-0"
     >
       {/* Header */}
       <div className="relative z-20 w-full max-w-7xl mx-auto common-padding flex flex-col items-center text-center gap-2">
-        <div className="header-label">What We Craft</div>
+        <div className="header-label">What We Build</div>
         <h4 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground">
           Everything your product needs, <br className="hidden md:block" />
           under one frame

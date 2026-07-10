@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import CustomButton from "@/components/ui/custom-button";
+import { useLenis } from "@/providers/SmoothScrollProvider";
 
 const HeroSection = () => {
+  const lenis = useLenis();
+
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-background flex flex-col items-center justify-center pt-20">
+    <section id="home" className="relative min-h-[100svh] w-full overflow-hidden bg-background flex flex-col items-center justify-center pt-20">
       {/* Smoke edge accents (light theme only) */}
       <div className="absolute -left-18 top-0 bottom-0 w-[200px] md:w-[300px] pointer-events-none opacity-60 dark:hidden">
         <Image src="/hero/smoke-left.png" alt="" fill className="object-contain object-left" priority />
@@ -25,21 +27,24 @@ const HeroSection = () => {
 
         {/* Supporting copy */}
         <p className="p-xl max-w-2xl text-foreground/60 font-medium">
-          UPFRAME crafts high-performance websites, apps and brand identities —
-          turning your ideas into digital experiences customers love.
+          We&rsquo;re a small crew of final-year B.Tech students who build fast,
+          modern websites and apps for real businesses — and we treat your
+          project like it&rsquo;s our own.
         </p>
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-2">
-          <CustomButton>Start a Project</CustomButton>
-          <Link
+          <CustomButton onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}>
+            Start a Project
+          </CustomButton>
+          <a
             href="#portfolio"
             className="group relative inline-flex items-center gap-2 p-sm font-bold uppercase tracking-widest text-foreground/70 hover:text-foreground transition-colors"
           >
-            View Our Work
+            See Our Work
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             <span className="absolute left-0 -bottom-1 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-          </Link>
+          </a>
         </div>
       </div>
 
@@ -51,7 +56,7 @@ const HeroSection = () => {
         </div>
 
         <p className="hidden md:block text-foreground/30 p-xs font-bold tracking-[0.2em] uppercase text-right leading-relaxed">
-          Premium Digital Experience <br /> for modern brands.
+          Built by students. <br /> Shipped like professionals.
         </p>
       </div>
     </section>

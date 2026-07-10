@@ -106,7 +106,7 @@ const Footer = () => {
           <div className="flex flex-col gap-5">
             <p className="p-sm text-foreground/40 uppercase tracking-[0.18em]">(Menu)</p>
             <nav className="flex flex-col gap-3">
-              {["Home", "Portfolio", "Process", "About", "Contact"].map((item) => (
+              {["Home", "Services", "Portfolio", "About", "Contact"].map((item) => (
                 <NavLink key={item} href={`#${item.toLowerCase()}`}>
                   <span className="p-base font-medium">{item}</span>
                 </NavLink>
@@ -135,23 +135,23 @@ const Footer = () => {
           <div className="col-span-2 md:col-span-1 flex flex-col gap-5 md:items-end md:text-right">
             <p className="p-sm text-foreground/40 uppercase tracking-[0.18em]">(Say "Hello")</p>
             <a
-              href="mailto:hello@upframe.studio"
+              href="mailto:srikarchinthala@gmail.com"
               className="group relative inline-block p-base font-medium text-foreground/70 hover:text-foreground transition-colors duration-200"
             >
-              hello@upframe.studio
+              srikarchinthala@gmail.com
               <span className="absolute left-0 -bottom-px h-px w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
             </a>
             <a
-              href="tel:+919999999999"
+              href="tel:+918639704424"
               className="group relative inline-block p-sm text-foreground/40 hover:text-foreground/60 transition-colors duration-200"
             >
-              +91 99999 99999
+              +91 86397 04424
               <span className="absolute left-0 -bottom-px h-px w-0 bg-foreground/40 transition-all duration-300 group-hover:w-full" />
             </a>
 
             {/* Location */}
             <p className="p-xs text-foreground/30 uppercase tracking-widest mt-auto">
-              Hyderabad, IN
+              Bhimavaram, IN
             </p>
           </div>
 

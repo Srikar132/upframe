@@ -32,8 +32,8 @@ const tomorrow = Tomorrow({
 
 
 export const metadata: Metadata = {
-  title: "UPFRAME -- Get your thougths closer to you.",
-  description: "We build digital products that convert visitors into clients. Clean code, considered craft.",
+  title: "UPFRAME — Websites & apps, built by students",
+  description: "A small team of final-year B.Tech students from Bhimavaram building fast, modern websites and apps for real businesses.",
 };
 
 export default function RootLayout({

@@ -25,7 +25,6 @@ export function ThemeToggle() {
       className="rounded-full w-10 h-10 border border-foreground/10 hover:bg-foreground/5 transition-colors relative flex items-center justify-center"
       onClick={() => {
         const nextTheme = resolvedTheme === "light" ? "dark" : "light"
-        console.log("Setting theme to:", nextTheme)
         setTheme(nextTheme)
       }}
     >

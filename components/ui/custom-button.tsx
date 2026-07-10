@@ -86,17 +86,17 @@ const CustomButton = ({ children, className, isFlowing, ...props }: CustomButton
       ref={buttonRef}
       className={cn(
         "relative overflow-hidden group rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 px-8 py-4 border border-primary",
-        isFlowing ? "bg-[#D4F242] text-black" : "bg-primary text-primary-foreground",
+        isFlowing ? "bg-gold text-gold-foreground" : "bg-primary text-primary-foreground",
         className
       )}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       {...props}
     >
-      {/* Fill Layer - Responsive to theme via CSS variables or classes */}
+      {/* Fill Layer — theme background token, slides up on hover */}
       <div
         ref={fillRef}
-        className="absolute inset-0 bg-white dark:bg-zinc-900 translate-y-[100%] pointer-events-none"
+        className="absolute inset-0 bg-background translate-y-[100%] pointer-events-none"
       />
       
       {isFlowing ? (
