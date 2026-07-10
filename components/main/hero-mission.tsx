@@ -31,8 +31,8 @@ export const HeroMission = () => {
   }, []);
 
   return (
-    <section ref={containerRef} className="w-full h-screen flex items-center justify-center px-4 md:px-10">
-      <div className="relative w-full max-w-6xl h-[500px] bg-[#5A5B56] rounded-[100px] md:rounded-full flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20 px-8 md:px-24 overflow-hidden shadow-2xl">
+    <section ref={containerRef} className="w-full h-screen flex items-center justify-center common-padding">
+      <div className="relative w-full max-w-7xl mx-auto h-[500px] bg-[#5A5B56] rounded-[100px] md:rounded-full flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20 px-8 md:px-24 overflow-hidden shadow-2xl">
         {/* Subtle texture or glow could be added here */}
         
         <div ref={globeRef} className="relative w-[clamp(140px,18vw,240px)] aspect-square shrink-0">

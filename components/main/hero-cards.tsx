@@ -6,7 +6,9 @@ import { cn } from "@/lib/utils";
 export const CARDS = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=500&auto=format&fit=crop",
+    image: "/services/brand-design.png",
+    label: "Brand Identity",
+    alt: "3D purple brand identity sculpture with lightbulb concept",
     initialRotation: -20,
     x: -100,
     y: 15,
@@ -14,7 +16,9 @@ export const CARDS = [
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500&auto=format&fit=crop",
+    image: "/services/ux-design.png",
+    label: "UI / UX Design",
+    alt: "Glass UI screens of a product dashboard floating in dark space",
     initialRotation: -10,
     x: -60,
     y: 0,
@@ -22,7 +26,9 @@ export const CARDS = [
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?q=80&w=500&auto=format&fit=crop",
+    image: "/services/web-apps.png",
+    label: "Web Development",
+    alt: "Glowing code panels with HTML and script tags on glass layers",
     initialRotation: -5,
     x: -20,
     y: 5,
@@ -30,7 +36,9 @@ export const CARDS = [
   },
   {
     id: 4,
-    image: "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=500&auto=format&fit=crop",
+    image: "/services/startup-branding.png",
+    label: "Startup Launch",
+    alt: "Futuristic network structure with blue and green data streams",
     initialRotation: 5,
     x: 20,
     y: -5,
@@ -38,7 +46,9 @@ export const CARDS = [
   },
   {
     id: 5,
-    image: "https://images.unsplash.com/photo-1633167606207-d840b5070fc2?q=80&w=500&auto=format&fit=crop",
+    image: "/services/strategy.png",
+    label: "Digital Strategy",
+    alt: "Elegant flowing gold and green growth curve artwork",
     initialRotation: 10,
     x: 60,
     y: 0,
@@ -46,7 +56,9 @@ export const CARDS = [
   },
   {
     id: 6,
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500&auto=format&fit=crop",
+    image: "/services/creative-coding.png",
+    label: "Creative Coding",
+    alt: "Generative geometric sculpture in a gallery, wireframes and spirals",
     initialRotation: 20,
     x: 100,
     y: 15,
@@ -70,7 +82,9 @@ export const HeroCards = ({ cardsRef }: HeroCardsProps) => {
             }
           }}
           className={cn(
-            "absolute w-[clamp(150px,25vw,210px)] aspect-square rounded-[1rem] overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl transition-shadow duration-500 hover:shadow-primary/20 hover:border-primary/20 group",
+            "absolute w-[clamp(150px,25vw,210px)] aspect-[3/4] rounded-[1rem] overflow-hidden",
+            "border border-foreground/10 bg-card shadow-2xl",
+            "transition-shadow duration-500 hover:shadow-primary/20 hover:border-primary/20 group"
           )}
           style={{
             zIndex: card.zIndex,
@@ -79,12 +93,17 @@ export const HeroCards = ({ cardsRef }: HeroCardsProps) => {
         >
           <Image
             src={card.image}
-            alt={`Abstract Art ${card.id}`}
+            alt={card.alt}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-110"
-            sizes="(max-width: 768px) 180px, 200px"
+            sizes="(max-width: 768px) 180px, 210px"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
+          {/* Label chip */}
+          <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+            <span className="p-xs font-bold uppercase tracking-[0.15em] text-white/90">
+              {card.label}
+            </span>
+          </div>
         </div>
       ))}
     </>

@@ -81,12 +81,12 @@ const Footer = () => {
     <footer className="common-section-light w-full py-0! overflow-hidden">
 
       {/* ── Top rule ── */}
-      <div className="container">
+      <div className="w-full max-w-7xl mx-auto common-padding">
         <div className="w-full h-px bg-foreground/10" />
       </div>
 
       {/* ── Main content grid ── */}
-      <div className="container py-12 md:py-16">
+      <div className="w-full max-w-7xl mx-auto common-padding py-12 md:py-16">
         <div className="grid grid-cols-2 gap-y-12 md:grid-cols-4 md:gap-0">
 
           {/* COL 1 — Brand blurb */}
@@ -159,12 +159,12 @@ const Footer = () => {
       </div>
 
       {/* ── Mid rule ── */}
-      <div className="container">
+      <div className="w-full max-w-7xl mx-auto common-padding">
         <div className="w-full h-px bg-foreground/10" />
       </div>
 
       {/* ── UPFRAME wordmark + copyright ── */}
-      <div className="container pt-6 pb-0 flex flex-col gap-1">
+      <div className="w-full max-w-7xl mx-auto common-padding pt-6 pb-0 flex flex-col gap-1">
 
         {/* Copyright row */}
         <div className="flex items-center justify-between">

@@ -1,5 +1,6 @@
 import Navbar from "@/components/shared/navbar";
 import Hero from "@/components/main/hero";
+import HeroShowcase from "@/components/main/hero-showcase";
 import About from "@/components/main/about";
 import Footer from "@/components/shared/footer";
 import OurServices from "@/components/main/our-services";
@@ -14,6 +15,10 @@ export default async function Home() {
 
         {/* hero section */}
         <Hero />
+
+        {/* card showcase */}
+        <HeroShowcase />
+
         <HeroMission />
 
         <OurServices />

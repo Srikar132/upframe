@@ -15,21 +15,9 @@ const CustomButton = ({ children, className, isFlowing, ...props }: CustomButton
   const buttonRef = useRef<HTMLButtonElement>(null);
   const fillRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  const marqueeRef = useRef<HTMLDivElement>(null);
+  const swapRef = useRef<HTMLSpanElement>(null);
 
   const { contextSafe } = useGSAP({ scope: buttonRef });
-
-  useGSAP(() => {
-    if (isFlowing && marqueeRef.current) {
-      const textWidth = marqueeRef.current.scrollWidth / 2;
-      gsap.to(marqueeRef.current, {
-        x: -textWidth,
-        duration: 8,
-        repeat: -1,
-        ease: "none",
-      });
-    }
-  }, [isFlowing]);
 
   const onMouseEnter = contextSafe(() => {
     // Fill Animation
@@ -38,12 +26,13 @@ const CustomButton = ({ children, className, isFlowing, ...props }: CustomButton
       duration: 0.4,
       ease: "power3.out",
     });
-    
-    // Text Color Transition
-    if (isFlowing && marqueeRef.current) {
-      gsap.to(marqueeRef.current.children, {
+
+    // Text slides up, duplicate rolls in from below
+    if (isFlowing && swapRef.current) {
+      gsap.to(swapRef.current, {
+        yPercent: -100,
         color: "var(--primary)",
-        duration: 0.4,
+        duration: 0.45,
         ease: "power3.out",
       });
     } else if (textRef.current) {
@@ -68,12 +57,13 @@ const CustomButton = ({ children, className, isFlowing, ...props }: CustomButton
       duration: 0.4,
       ease: "power3.inOut",
     });
-    
-    // Text Color Reset
-    if (isFlowing && marqueeRef.current) {
-      gsap.to(marqueeRef.current.children, {
+
+    // Text rolls back down
+    if (isFlowing && swapRef.current) {
+      gsap.to(swapRef.current, {
+        yPercent: 0,
         color: "currentColor",
-        duration: 0.4,
+        duration: 0.45,
         ease: "power3.inOut",
       });
     } else if (textRef.current) {
@@ -110,19 +100,15 @@ const CustomButton = ({ children, className, isFlowing, ...props }: CustomButton
       />
       
       {isFlowing ? (
-        <div className="relative flex items-center whitespace-nowrap overflow-hidden z-10">
-          <div ref={marqueeRef} className="flex items-center gap-8">
-            <span>{children}</span>
-            <span>{children}</span>
-            <span>{children}</span>
-            <span>{children}</span>
-            {/* Seamless loop duplicates */}
-            <span>{children}</span>
-            <span>{children}</span>
-            <span>{children}</span>
-            <span>{children}</span>
-          </div>
-        </div>
+        /* Vertical text-swap on hover — current line rolls up, duplicate rolls in */
+        <span className="relative block overflow-hidden whitespace-nowrap z-10">
+          <span ref={swapRef} className="relative block will-change-transform">
+            <span className="block">{children}</span>
+            <span className="absolute inset-x-0 top-full block" aria-hidden>
+              {children}
+            </span>
+          </span>
+        </span>
       ) : (
         <span 
           ref={textRef}

@@ -3,7 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Button } from "@/components/ui/button";
+import CustomButton from "@/components/ui/custom-button";
 import { cn } from "@/lib/utils";
 
 const About = () => {
@@ -14,7 +14,7 @@ const About = () => {
 
   return (
     <section className="section bg-foreground text-background min-h-screen flex items-center rounded-2xl!">
-      <div ref={containerRef} className="container common-padding mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-32 items-center">
+      <div ref={containerRef} className="w-full max-w-7xl common-padding mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-32 items-center">
 
         {/* Left: Image Stack */}
         <div className="relative order-2 lg:order-1">
@@ -48,7 +48,7 @@ const About = () => {
             <div className="header-label text-background/50 ">
               About Us
             </div>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight">
               Welcome to modern <br className="hidden md:block" /> time technology
             </h2>
           </div>
@@ -62,10 +62,7 @@ const About = () => {
             </p>
           </div>
 
-          {/* Standard Shadcn Button */}
-          <Button size={"lg"} className="rounded-full w-fit">
-            Contact Us
-          </Button>
+          <CustomButton className="w-fit">Contact Us</CustomButton>
         </div>
 
       </div>
