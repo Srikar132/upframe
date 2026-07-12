@@ -91,7 +91,7 @@ const Footer = () => {
 
           {/* COL 1 — Brand blurb */}
           <div className="col-span-2 md:col-span-1 flex flex-col gap-5 md:pr-10">
-            <p className="p-sm text-foreground/40 uppercase tracking-[0.18em]">(Studio)</p>
+            <p className="p-sm text-foreground/55 uppercase tracking-[0.18em]">(Studio)</p>
             <p className="p-base text-foreground/60 leading-relaxed max-w-[22ch]">
               Small team. Zero compromise. We build digital products that convert.
             </p>
@@ -104,10 +104,13 @@ const Footer = () => {
 
           {/* COL 2 — Menu */}
           <div className="flex flex-col gap-5">
-            <p className="p-sm text-foreground/40 uppercase tracking-[0.18em]">(Menu)</p>
+            <p className="p-sm text-foreground/55 uppercase tracking-[0.18em]">(Menu)</p>
             <nav className="flex flex-col gap-3">
               {["Home", "Services", "Portfolio", "About", "Contact"].map((item) => (
-                <NavLink key={item} href={`#${item.toLowerCase()}`}>
+                <NavLink
+                  key={item}
+                  href={item === "Contact" ? "/contactus" : `/#${item.toLowerCase()}`}
+                >
                   <span className="p-base font-medium">{item}</span>
                 </NavLink>
               ))}
@@ -116,7 +119,7 @@ const Footer = () => {
 
           {/* COL 3 — Socials */}
           <div className="flex flex-col gap-5">
-            <p className="p-sm text-foreground/40 uppercase tracking-[0.18em]">(Socials)</p>
+            <p className="p-sm text-foreground/55 uppercase tracking-[0.18em]">(Socials)</p>
             <nav className="flex flex-col gap-3">
               {[
                 { label: "Instagram", href: "#" },
@@ -133,7 +136,7 @@ const Footer = () => {
 
           {/* COL 4 — Contact */}
           <div className="col-span-2 md:col-span-1 flex flex-col gap-5 md:items-end md:text-right">
-            <p className="p-sm text-foreground/40 uppercase tracking-[0.18em]">(Say "Hello")</p>
+            <p className="p-sm text-foreground/55 uppercase tracking-[0.18em]">(Say "Hello")</p>
             <a
               href="mailto:srikarchinthala@gmail.com"
               className="group relative inline-block p-base font-medium text-foreground/70 hover:text-foreground transition-colors duration-200"
@@ -143,14 +146,14 @@ const Footer = () => {
             </a>
             <a
               href="tel:+918639704424"
-              className="group relative inline-block p-sm text-foreground/40 hover:text-foreground/60 transition-colors duration-200"
+              className="group relative inline-block p-sm text-foreground/55 hover:text-foreground/60 transition-colors duration-200"
             >
               +91 86397 04424
               <span className="absolute left-0 -bottom-px h-px w-0 bg-foreground/40 transition-all duration-300 group-hover:w-full" />
             </a>
 
             {/* Location */}
-            <p className="p-xs text-foreground/30 uppercase tracking-widest mt-auto">
+            <p className="p-xs text-foreground/50 uppercase tracking-widest mt-auto">
               Bhimavaram, IN
             </p>
           </div>
@@ -168,10 +171,10 @@ const Footer = () => {
 
         {/* Copyright row */}
         <div className="flex items-center justify-between">
-          <p className="p-xs text-foreground/30 uppercase tracking-widest">
+          <p className="p-xs text-foreground/50 uppercase tracking-widest">
             © {year} UPFRAME. All rights reserved.
           </p>
-          <p className="p-xs text-foreground/30 uppercase tracking-widest max-sm:hidden">
+          <p className="p-xs text-foreground/50 uppercase tracking-widest max-sm:hidden">
             Crafted with precision.
           </p>
         </div>

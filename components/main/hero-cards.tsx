@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export const CARDS = [
   {
     id: 1,
-    image: "/services/brand-design.png",
+    image: "https://images.unsplash.com/photo-1622737133809-d95047b9e673?q=75&w=1600&auto=format&fit=crop",
     label: "Brand Identity",
     alt: "3D purple brand identity sculpture with lightbulb concept",
     initialRotation: -20,
@@ -16,7 +16,7 @@ export const CARDS = [
   },
   {
     id: 2,
-    image: "/services/ux-design.png",
+    image: "https://images.unsplash.com/photo-1627637819794-fba32f82be16?q=75&w=1600&auto=format&fit=crop",
     label: "UI / UX Design",
     alt: "Glass UI screens of a product dashboard floating in dark space",
     initialRotation: -10,
@@ -26,7 +26,7 @@ export const CARDS = [
   },
   {
     id: 3,
-    image: "/services/web-apps.png",
+    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=75&w=1600&auto=format&fit=crop",
     label: "Web Development",
     alt: "Glowing code panels with HTML and script tags on glass layers",
     initialRotation: -5,
@@ -36,7 +36,7 @@ export const CARDS = [
   },
   {
     id: 4,
-    image: "/services/startup-branding.png",
+    image: "https://images.unsplash.com/photo-1675434303097-210c75b61d3f?q=75&w=1600&auto=format&fit=crop",
     label: "Startup Launch",
     alt: "Futuristic network structure with blue and green data streams",
     initialRotation: 5,
@@ -46,7 +46,7 @@ export const CARDS = [
   },
   {
     id: 5,
-    image: "/services/strategy.png",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=1600&auto=format&fit=crop",
     label: "Digital Strategy",
     alt: "Elegant flowing gold and green growth curve artwork",
     initialRotation: 10,
@@ -56,7 +56,7 @@ export const CARDS = [
   },
   {
     id: 6,
-    image: "/services/creative-coding.png",
+    image: "https://images.unsplash.com/photo-1643139863038-7355941e9e89?q=75&w=1600&auto=format&fit=crop",
     label: "Creative Coding",
     alt: "Generative geometric sculpture in a gallery, wireframes and spirals",
     initialRotation: 20,

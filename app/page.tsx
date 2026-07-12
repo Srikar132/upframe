@@ -6,12 +6,13 @@ import Footer from "@/components/shared/footer";
 import OurServices from "@/components/main/our-services";
 import OurWorks from "@/components/main/our-works";
 import { HeroMission } from "@/components/main/hero-mission";
-import Contact from "@/components/main/contact";
+import HashScroll from "@/components/shared/hash-scroll";
 
 export default async function Home() {
   return (
     <>
       <main className="w-full min-h-screen relative bg-background">
+        <HashScroll />
         <Navbar />
 
         {/* hero section */}
@@ -36,9 +37,6 @@ export default async function Home() {
 
         {/* say yes */}
         {/* <SayOkay /> */}
-
-        {/* contact */}
-        <Contact />
 
         {/* footer */}
         <Footer />

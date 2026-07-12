@@ -76,10 +76,10 @@ const HeroShowcase = () => {
       {/* Header */}
       <div className="relative z-20 w-full max-w-7xl mx-auto common-padding flex flex-col items-center text-center gap-2">
         <div className="header-label">What We Build</div>
-        <h4 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground">
+        <h2 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground text-[1.5rem] md:text-[1.875rem] lg:text-[2.25rem]">
           Everything your product needs, <br className="hidden md:block" />
           under one frame
-        </h4>
+        </h2>
       </div>
 
       {/* Card stack — spreads while scrolling */}

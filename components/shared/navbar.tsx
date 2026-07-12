@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import { List, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Menu from "./menu";
@@ -63,33 +64,30 @@ const Navbar = () => {
                 <div className="max-w-7xl mx-auto h-16 md:h-20 bg-[var(--navbar-bg)] border border-[var(--navbar-border)] backdrop-blur-xl rounded-full flex items-center justify-between px-6 md:px-8 shadow-2xl transition-all duration-500">
 
                     {/* LEFT - LOGO */}
-                    <a href="#home" className="flex items-center gap-2 group">
+                    <Link href="/#home" className="flex items-center gap-2 group">
                         <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center font-black text-primary-foreground transition-transform duration-500">
                             UF
                         </div>
                         <span className="font-bold text-xl tracking-tight text-foreground hidden md:block">UPFRAME</span>
-                    </a>
+                    </Link>
 
                     {/* CENTER - LINKS */}
                     <div className="hidden lg:flex items-center gap-10">
                         {["Home", "Services", "Portfolio", "About"].map((item) => (
-                            <a
+                            <Link
                                 key={item}
-                                href={`#${item.toLowerCase()}`}
+                                href={`/#${item.toLowerCase()}`}
                                 className="text-sm font-medium text-foreground/60 hover:text-foreground transition-colors"
                             >
                                 {item}
-                            </a>
+                            </Link>
                         ))}
                     </div>
 
                     {/* RIGHT - CTA & MENU */}
                     <div className="flex items-center gap-4">
                         <ThemeToggle />
-                        <CustomButton
-                            className="hidden md:flex"
-                            onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}
-                        >
+                        <CustomButton href="/contactus" className="hidden md:flex">
                             CONTACT US
                         </CustomButton>
 

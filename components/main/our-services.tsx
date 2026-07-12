@@ -4,9 +4,9 @@ import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import CustomButton from "@/components/ui/custom-button";
-import { useLenis } from "@/providers/SmoothScrollProvider";
 import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "lucide-react";
 
@@ -28,16 +28,16 @@ const services: Service[] = [
         title: "Brand Identity",
         description:
             "A full visual identity — logo, colours and type — that makes your product look established from day one.",
-        image: "/services/brand-design.png",
-        href: "#contact",
+        image: "https://images.unsplash.com/photo-1622737133809-d95047b9e673?q=75&w=1600&auto=format&fit=crop",
+        href: "/contactus",
         className: "md:row-span-2",
     },
     {
         title: "Startup Websites & Apps",
         description:
             "A great product still gets ignored without a solid site. We build fast, modern web apps that make early-stage startups look ready.",
-        image: "/services/startup-branding.png",
-        href: "#contact",
+        image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=75&w=1600&auto=format&fit=crop",
+        href: "/contactus",
         className: "md:col-span-1 lg:col-span-2",
         horizontal: true,
     },
@@ -45,22 +45,22 @@ const services: Service[] = [
         title: "Digital Marketing Campaigns",
         description:
             "Campaigns built on what we'd actually click — clear, honest and made to convert.",
-        image: "/services/strategy.png",
-        href: "#contact",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=1600&auto=format&fit=crop",
+        href: "/contactus",
     },
     {
         title: "AI Integrations",
         description:
             "We're engineers first. We wire in AI where it genuinely helps, and skip it where it's just hype.",
-        image: "/services/web-apps.png",
-        href: "#contact",
+        image: "https://images.unsplash.com/photo-1773332585788-9104ec6f38ef?q=75&w=1600&auto=format&fit=crop",
+        href: "/contactus",
     },
     {
         title: "Data Security",
         description:
             "Sensible, solid protection for your data and your users — built in from the start, not bolted on later.",
-        image: "/services/ux-design.png",
-        href: "#contact",
+        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=75&w=1600&auto=format&fit=crop",
+        href: "/contactus",
         className: "md:col-span-2 lg:col-span-3",
         horizontal: true,
     },
@@ -77,7 +77,7 @@ const ServiceCard = ({
     const { title, description, image, href, className, horizontal } = service;
 
     return (
-        <a
+        <Link
             href={href}
             className={cn(
                 "service-card group relative block overflow-hidden rounded-[2rem] opacity-0",
@@ -145,7 +145,7 @@ const ServiceCard = ({
                     />
                 </div>
             </div>
-        </a>
+        </Link>
     );
 };
 
@@ -153,7 +153,6 @@ const ServiceCard = ({
 const OurServices = () => {
     const sectionRef = useRef<HTMLElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
-    const lenis = useLenis();
 
     useGSAP(
         () => {
@@ -186,16 +185,13 @@ const OurServices = () => {
             <div className="section-header">
                 <div className="flex flex-col gap-2">
                     <div className="header-label">Our Services</div>
-                    <h4 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground">
+                    <h2 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground text-[1.5rem] md:text-[1.875rem] lg:text-[2.25rem]">
                         Everything we can{" "}
                         <br className="hidden md:block" />
                         build for you
-                    </h4>
+                    </h2>
                 </div>
-                <CustomButton
-                    className="self-start md:self-auto"
-                    onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}
-                >
+                <CustomButton href="/contactus" className="self-start md:self-auto">
                     Start a Project
                 </CustomButton>
             </div>

@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { cn } from "@/lib/utils";
 import CustomButton from "@/components/ui/custom-button";
-import { useLenis } from "@/providers/SmoothScrollProvider";
 
 const LINKS = ["Home", "Services", "Portfolio", "About"];
 
@@ -18,14 +18,6 @@ type Props = {
 const Menu = ({ open, onClose, className = "" }: Props) => {
     const overlayRef = useRef<HTMLDivElement>(null);
     const itemsRef = useRef<(HTMLLIElement | null)[]>([]);
-    const lenis = useLenis();
-
-    // Close the overlay, then scroll to the target section. force:true lets
-    // Lenis scroll even though it's stopped while the menu is open.
-    const goTo = (hash: string) => {
-        onClose();
-        lenis?.scrollTo(hash, { offset: -120, force: true });
-    };
 
     useGSAP(
         () => {
@@ -68,22 +60,21 @@ const Menu = ({ open, onClose, className = "" }: Props) => {
                                 itemsRef.current[i] = el;
                             }}
                         >
-                            <a
-                                href={`#${item.toLowerCase()}`}
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    goTo(`#${item.toLowerCase()}`);
-                                }}
+                            <Link
+                                href={`/#${item.toLowerCase()}`}
+                                onClick={onClose}
                                 className="font-heading font-black text-4xl sm:text-5xl tracking-tight text-foreground/80 hover:text-foreground transition-colors"
                             >
                                 {item}
-                            </a>
+                            </Link>
                         </li>
                     ))}
                 </ul>
 
                 <div className="mt-6">
-                    <CustomButton onClick={() => goTo("#contact")}>CONTACT US</CustomButton>
+                    <CustomButton href="/contactus" onClick={onClose}>
+                        CONTACT US
+                    </CustomButton>
                 </div>
             </nav>
         </div>

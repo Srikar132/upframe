@@ -1,20 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import CustomButton from "@/components/ui/custom-button";
-import { useLenis } from "@/providers/SmoothScrollProvider";
 
 const HeroSection = () => {
-  const lenis = useLenis();
-
   return (
     <section id="home" className="relative min-h-[100svh] w-full overflow-hidden bg-background flex flex-col items-center justify-center pt-20">
       {/* Smoke edge accents (light theme only) */}
       <div className="absolute -left-18 top-0 bottom-0 w-[200px] md:w-[300px] pointer-events-none opacity-60 dark:hidden">
-        <Image src="/hero/smoke-left.png" alt="" fill className="object-contain object-left" priority />
+        <Image src="/hero/smoke-left.png" alt="" fill sizes="300px" className="object-contain object-left" />
       </div>
       <div className="absolute -right-20 top-30 bottom-0 w-[200px] md:w-[300px] pointer-events-none opacity-60 dark:hidden">
-        <Image src="/hero/smoke-right.png" alt="" fill className="object-contain object-right" priority />
+        <Image src="/hero/smoke-right.png" alt="" fill sizes="300px" className="object-contain object-right" />
       </div>
 
       {/* ── Main content ── */}
@@ -34,17 +32,15 @@ const HeroSection = () => {
 
         {/* CTAs */}
         <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-2">
-          <CustomButton onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}>
-            Start a Project
-          </CustomButton>
-          <a
-            href="#portfolio"
+          <CustomButton href="/contactus">Start a Project</CustomButton>
+          <Link
+            href="/#portfolio"
             className="group relative inline-flex items-center gap-2 p-sm font-bold uppercase tracking-widest text-foreground/70 hover:text-foreground transition-colors"
           >
             See Our Work
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
             <span className="absolute left-0 -bottom-1 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-          </a>
+          </Link>
         </div>
       </div>
 

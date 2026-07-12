@@ -6,7 +6,6 @@ import CustomButton from "@/components/ui/custom-button";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useLenis } from "@/providers/SmoothScrollProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,7 +16,6 @@ gsap.registerPlugin(ScrollTrigger);
 export const HeroMission = () => {
   const globeRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const lenis = useLenis();
 
   useGSAP(() => {
     // Scroll-triggered rotation for the globe
@@ -37,13 +35,13 @@ export const HeroMission = () => {
       <div className="relative w-full max-w-7xl mx-auto h-auto py-12 md:py-0 md:h-[500px] bg-surface rounded-[3rem] md:rounded-full flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20 px-8 md:px-24 overflow-hidden shadow-2xl">
         {/* Subtle texture or glow could be added here */}
         
-        <div ref={globeRef} className="relative w-[clamp(140px,18vw,240px)] aspect-square shrink-0">
-          <Image 
-            src="/hero/globe.png" 
-            alt="Rotating Globe" 
-            fill 
-            className="object-contain brightness-110 contrast-125" 
-            priority 
+        <div ref={globeRef} className="relative w-[clamp(140px,18vw,240px)] aspect-square shrink-0 rounded-full overflow-hidden ring-1 ring-white/10 shadow-2xl">
+          <Image
+            src="https://images.unsplash.com/photo-1518276077558-120c2ea7d5e3?q=75&w=1600&auto=format&fit=crop"
+            alt="Global network of connected points of light"
+            fill
+            sizes="(max-width: 768px) 160px, 240px"
+            className="object-cover brightness-110 contrast-110"
           />
         </div>
         
@@ -57,7 +55,7 @@ export const HeroMission = () => {
 
           <CustomButton
             isFlowing
-            onClick={() => lenis?.scrollTo("#contact", { offset: -120 })}
+            href="/contactus"
             className="w-[clamp(180px,22vw,240px)] h-auto py-5 md:py-6 border-none"
           >
             let&rsquo;s talk

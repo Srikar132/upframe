@@ -48,9 +48,9 @@ const Contact = () => {
       <div className="section-header">
         <div className="flex flex-col gap-2">
           <div className="header-label">Contact</div>
-          <h4 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground">
+          <h2 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground text-[1.5rem] md:text-[1.875rem] lg:text-[2.25rem]">
             Let&rsquo;s build something worth shipping
-          </h4>
+          </h2>
         </div>
       </div>
 

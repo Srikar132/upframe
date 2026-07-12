@@ -14,6 +14,11 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
+    // Respect reduced-motion: skip smooth scrolling entirely (native scroll + jump anchors).
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const l = new Lenis({
       duration: 1.5,
       easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)), // Stronger exponential easing
