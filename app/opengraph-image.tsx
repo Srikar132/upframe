@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "UPFRAME — websites & apps, built by students";
+export const alt = "UPFRAME — websites, apps and software";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,14 +56,14 @@ export default function OpengraphImage() {
             <span style={{ color: "#9d86ff" }}>digital products</span>
           </div>
           <div style={{ fontSize: 30, color: "#b9b6b0", maxWidth: 820 }}>
-            Fast, modern websites and apps for real businesses — built by a small student team from Bhimavaram.
+            Websites, apps and software for businesses. Built properly, launched fast, and looked after.
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           <div style={{ width: 14, height: 14, borderRadius: 9999, background: "#d4f242" }} />
           <div style={{ fontSize: 24, color: "#b9b6b0", letterSpacing: 2, textTransform: "uppercase" }}>
-            Built by students. Shipped like professionals.
+            Bhimavaram, India
           </div>
         </div>
       </div>

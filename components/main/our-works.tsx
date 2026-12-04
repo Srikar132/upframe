@@ -28,7 +28,7 @@ const projects: Project[] = [
         id: "1",
         title: "Nala Armoire",
         description: "E-commerce store for custom embroidered fashion and apparel.",
-        image: "/works/nala-armoire.jpg",
+        image: "/works/nala-armoire-page.webp",
         tags: ["E-Commerce", "Fashion"],
         url: "https://nalaarmoire.com",
         domain: "nalaarmoire.com",
@@ -37,7 +37,7 @@ const projects: Project[] = [
         id: "2",
         title: "TreeKart",
         description: "Online store for mango fruits, tree saplings and plants.",
-        image: "/works/treekart.png",
+        image: "/works/treekart-page.webp",
         tags: ["E-Commerce", "Agriculture"],
         url: "https://treekart.in",
         domain: "treekart.in",
@@ -54,33 +54,26 @@ const projects: Project[] = [
 ];
 
 /* ─── Project Card ─────────────────────────────────────────── */
-const ProjectCard = ({
-    project,
-    index,
-}: {
-    project: Project;
-    index: number;
-}) => {
+const ProjectCard = ({ project }: { project: Project }) => {
     return (
         <Link
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(
-                "work-card group flex flex-col gap-4 opacity-0",
-                // editorial stagger — right column starts lower on desktop
-                index % 2 === 1 && "md:mt-20"
-            )}
+            className="work-card group flex flex-col gap-4 opacity-0"
         >
-            {/* Image — subtle zoom only, no distortion */}
-            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-border aspect-[4/3]">
-                <div className="work-img absolute -inset-[8%] will-change-transform">
+            {/* Image — subtle zoom only. The square Creonex logo is contained, screenshots fill. */}
+            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-border aspect-video bg-white">
+                <div className="absolute inset-0">
                     <Image
                         src={project.image}
                         alt={project.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                        sizes="(max-width: 1023px) 100vw, 33vw"
+                        className={cn(
+                            "transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+                            project.image.endsWith(".webp") ? "object-cover object-top" : "object-contain p-4"
+                        )}
                         draggable={false}
                     />
                 </div>
@@ -100,7 +93,7 @@ const ProjectCard = ({
             </div>
 
             {/* Meta */}
-            <div className="flex items-start justify-between gap-4 px-1">
+            <div className="flex flex-col gap-3 px-1">
                 <div className="flex flex-col gap-2.5">
                     <h4 className="font-bold leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">
                         {project.title}
@@ -152,25 +145,6 @@ const OurWorks = () => {
                 }
             );
 
-            // Gentle per-image parallax while scrolling
-            cards.forEach((card) => {
-                const img = card.querySelector(".work-img");
-                if (!img) return;
-                gsap.fromTo(
-                    img,
-                    { yPercent: -5 },
-                    {
-                        yPercent: 5,
-                        ease: "none",
-                        scrollTrigger: {
-                            trigger: card,
-                            start: "top bottom",
-                            end: "bottom top",
-                            scrub: true,
-                        },
-                    }
-                );
-            });
         },
         { scope: sectionRef }
     );
@@ -195,10 +169,10 @@ const OurWorks = () => {
             {/* Grid */}
             <div
                 ref={gridRef}
-                className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-10 md:gap-y-14"
+                className="mx-auto grid max-w-xl grid-cols-1 gap-x-5 gap-y-10 lg:max-w-none lg:grid-cols-3"
             >
-                {projects.map((project, index) => (
-                    <ProjectCard key={project.id} project={project} index={index} />
+                {projects.map((project) => (
+                    <ProjectCard key={project.id} project={project} />
                 ))}
             </div>
         </section>

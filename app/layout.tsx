@@ -36,18 +36,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://upframe.vercel.app"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "UPFRAME — Websites & apps, built by students",
+    default: "UPFRAME — Websites, apps and software",
     template: "%s | UPFRAME",
   },
   description:
-    "A small team of final-year B.Tech students from Bhimavaram building fast, modern websites and apps for real businesses.",
+    "Websites, apps and software for businesses. Built properly, launched fast, and looked after.",
   applicationName: "UPFRAME",
   keywords: [
     "UPFRAME",
     "web design",
     "web development",
     "Next.js agency",
-    "student developers",
+    "software development",
     "Bhimavaram",
     "brand identity",
   ],
@@ -64,15 +64,15 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "UPFRAME",
-    title: "UPFRAME — Websites & apps, built by students",
+    title: "UPFRAME — Websites, apps and software",
     description:
-      "A small team of final-year B.Tech students from Bhimavaram building fast, modern websites and apps for real businesses.",
+      "Websites, apps and software for businesses. Built properly, launched fast, and looked after.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UPFRAME — Websites & apps, built by students",
+    title: "UPFRAME — Websites, apps and software",
     description:
-      "Fast, modern websites and apps for real businesses — built by a small student team from Bhimavaram.",
+      "Websites, apps and software for businesses. Built properly, launched fast, and looked after.",
   },
 };
 

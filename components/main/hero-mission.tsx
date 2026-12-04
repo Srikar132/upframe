@@ -47,10 +47,8 @@ export const HeroMission = () => {
         
         <div className="flex flex-col gap-10 max-w-2xl text-center md:text-left items-center md:items-start">
           <p className="text-surface-foreground/80 p-xl font-medium leading-[1.4] tracking-tight">
-            We started Upframe in our final year of B.Tech because we&rsquo;d
-            rather build real products than just read about them. Websites, apps,
-            the occasional AI experiment — we build them properly, and we&rsquo;re
-            genuinely invested in yours.
+            We build websites, apps and the software around them. You talk to the
+            people doing the work, from the first call to launch and after.
           </p>
 
           <CustomButton

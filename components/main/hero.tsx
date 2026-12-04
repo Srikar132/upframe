@@ -25,9 +25,7 @@ const HeroSection = () => {
 
         {/* Supporting copy */}
         <p className="p-xl max-w-2xl text-foreground/60 font-medium">
-          We&rsquo;re a small crew of final-year B.Tech students who build fast,
-          modern websites and apps for real businesses — and we treat your
-          project like it&rsquo;s our own.
+          Websites, apps and software for businesses. Built properly, launched fast, and looked after.
         </p>
 
         {/* CTAs */}
@@ -52,7 +50,7 @@ const HeroSection = () => {
         </div>
 
         <p className="hidden md:block text-foreground/30 p-xs font-bold tracking-[0.2em] uppercase text-right leading-relaxed">
-          Built by students. <br /> Shipped like professionals.
+          Built properly. <br /> Looked after.
         </p>
       </div>
     </section>

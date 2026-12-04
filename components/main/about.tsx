@@ -29,20 +29,19 @@ const About = () => {
               About Us
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight">
-              A student team that <br className="hidden md:block" /> builds like a studio
+              A small studio, <br className="hidden md:block" /> close to your project
             </h2>
           </div>
 
           <div className="flex flex-col gap-8 max-w-xl">
             <p className="text-lg md:text-xl text-background/70 leading-relaxed font-medium">
-              We&rsquo;re final-year B.Tech students from Bhimavaram who got tired of
-              building things only for marks. Upframe is where we build for real —
-              websites, apps and tools that go live and get used every day.
+              UPFRAME builds websites, apps and tools for businesses from Bhimavaram.
+              We care about work that goes live and gets used every day.
             </p>
             <p className="text-base md:text-lg text-background/50 leading-relaxed">
-              We keep the team small on purpose. You talk to the people actually
-              writing the code and pushing the pixels — no account managers, no
-              hand-offs, no runaround. Just work we&rsquo;re proud to put our name on.
+              We keep the team small on purpose. You talk to the people writing the
+              code and designing the screens, with no account managers and no
+              hand-offs.
             </p>
           </div>
 
