@@ -4,10 +4,23 @@ import Footer from "@/components/shared/footer";
 import Contact from "@/components/main/contact";
 import Confetti from "@/components/shared/confetti";
 
+const description = "Tell us about your project. We reply to every message within one business day.";
+// Defining openGraph here replaces the layout's, so the shared image is listed again.
+const image = { url: "/opengraph-image", width: 1200, height: 630, alt: "UPFRAME — websites, apps and software" };
+
 export const metadata: Metadata = {
-  title: "Contact — UPFRAME",
-  description:
-    "Tell us about your project. A small team of final-year B.Tech students from Bhimavaram, building fast, modern websites and apps for real businesses.",
+  title: "Contact",
+  description,
+  alternates: { canonical: "/contactus" },
+  openGraph: {
+    type: "website",
+    siteName: "UPFRAME",
+    url: "/contactus",
+    title: "Contact | UPFRAME",
+    description,
+    images: [image],
+  },
+  twitter: { card: "summary_large_image", title: "Contact | UPFRAME", description, images: [image] },
 };
 
 export default function ContactUsPage() {

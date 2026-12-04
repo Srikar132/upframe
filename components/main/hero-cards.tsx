@@ -1,111 +1,46 @@
 "use client";
 
-import Image from "next/image";
-import { cn } from "@/lib/utils";
+import type { RefObject } from "react";
+import { ChartColumn, Code, Lightbulb, PanelsTopLeft, Rocket, Shapes } from "lucide-react";
+import ArtBlock, { type Art } from "@/components/shared/art-block";
 
-export const CARDS = [
-  {
-    id: 1,
-    image: "https://images.unsplash.com/photo-1622737133809-d95047b9e673?q=75&w=1600&auto=format&fit=crop",
-    label: "Brand Identity",
-    alt: "3D purple brand identity sculpture with lightbulb concept",
-    initialRotation: -20,
-    x: -100,
-    y: 15,
-    zIndex: 10,
-  },
-  {
-    id: 2,
-    image: "https://images.unsplash.com/photo-1627637819794-fba32f82be16?q=75&w=1600&auto=format&fit=crop",
-    label: "UI / UX Design",
-    alt: "Glass UI screens of a product dashboard floating in dark space",
-    initialRotation: -10,
-    x: -60,
-    y: 0,
-    zIndex: 20,
-  },
-  {
-    id: 3,
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=75&w=1600&auto=format&fit=crop",
-    label: "Web Development",
-    alt: "Glowing code panels with HTML and script tags on glass layers",
-    initialRotation: -5,
-    x: -20,
-    y: 5,
-    zIndex: 30,
-  },
-  {
-    id: 4,
-    image: "https://images.unsplash.com/photo-1675434303097-210c75b61d3f?q=75&w=1600&auto=format&fit=crop",
-    label: "Startup Launch",
-    alt: "Futuristic network structure with blue and green data streams",
-    initialRotation: 5,
-    x: 20,
-    y: -5,
-    zIndex: 40,
-  },
-  {
-    id: 5,
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=1600&auto=format&fit=crop",
-    label: "Digital Strategy",
-    alt: "Elegant flowing gold and green growth curve artwork",
-    initialRotation: 10,
-    x: 60,
-    y: 0,
-    zIndex: 50,
-  },
-  {
-    id: 6,
-    image: "https://images.unsplash.com/photo-1643139863038-7355941e9e89?q=75&w=1600&auto=format&fit=crop",
-    label: "Creative Coding",
-    alt: "Generative geometric sculpture in a gallery, wireframes and spirals",
-    initialRotation: 20,
-    x: 100,
-    y: 15,
-    zIndex: 60,
-  },
+interface ShowcaseCard {
+  label: string;
+  /** Tilt while the cards are still piled up. */
+  pileRotation: number;
+  art: Art;
+}
+
+// Artwork prompts: docs/image-prompts.md.
+export const CARDS: ShowcaseCard[] = [
+  { label: "Brand Identity", pileRotation: -14, art: { color: "lilac", icon: Lightbulb, image: "/showcase/brand.webp", alt: "Illustration of a lightbulb, color swatches and a pen nib" } },
+  { label: "UI / UX Design", pileRotation: -8, art: { color: "yellow", icon: PanelsTopLeft, image: "/showcase/ui-ux.webp", alt: "Illustration of interface panels and a cursor" } },
+  { label: "Web Development", pileRotation: -3, art: { color: "lime", icon: Code, image: "/showcase/web-dev.webp", alt: "Illustration of stacked browser windows" } },
+  { label: "Startup Launch", pileRotation: 3, art: { color: "coral", icon: Rocket, image: "/showcase/launch.webp", alt: "Illustration of a rocket leaving a browser window" } },
+  { label: "Digital Strategy", pileRotation: 8, art: { color: "orange", icon: ChartColumn, image: "/showcase/strategy.webp", alt: "Illustration of a rising bar chart and target" } },
+  { label: "Creative Coding", pileRotation: 14, art: { color: "paper", icon: Shapes, image: "/showcase/creative-code.webp", alt: "Illustration of spirals and geometric shapes" } },
 ];
 
 interface HeroCardsProps {
-  cardsRef: React.MutableRefObject<(HTMLDivElement | null)[]>;
+  cardsRef: RefObject<(HTMLLIElement | null)[]>;
 }
 
-export const HeroCards = ({ cardsRef }: HeroCardsProps) => {
-  return (
-    <>
-      {CARDS.map((card, i) => (
-        <div
-          key={card.id}
-          ref={(el) => {
-            if (cardsRef.current) {
-              cardsRef.current[i] = el;
-            }
-          }}
-          className={cn(
-            "absolute w-[clamp(150px,25vw,210px)] aspect-[3/4] rounded-[1rem] overflow-hidden",
-            "border border-foreground/10 bg-card shadow-2xl",
-            "transition-shadow duration-500 hover:shadow-primary/20 hover:border-primary/20 group"
-          )}
-          style={{
-            zIndex: card.zIndex,
-            transform: `rotate(${card.initialRotation}deg) translate(${card.x}px, ${card.y}px) scale(0.95)`,
-          }}
-        >
-          <Image
-            src={card.image}
-            alt={card.alt}
-            fill
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
-            sizes="(max-width: 768px) 180px, 210px"
-          />
-          {/* Label chip */}
-          <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
-            <span className="p-xs font-bold uppercase tracking-[0.15em] text-white/90">
-              {card.label}
-            </span>
+export const HeroCards = ({ cardsRef }: HeroCardsProps) => (
+  <ul className="relative grid w-full grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-6">
+    {CARDS.map((card, i) => (
+      <li
+        key={card.label}
+        ref={(el) => {
+          cardsRef.current[i] = el;
+        }}
+      >
+        <div className="flex flex-col overflow-hidden rounded-lg bg-card text-card-foreground nb-border nb-shadow-md odd:-rotate-2 even:rotate-2 lg:odd:rotate-0 lg:even:rotate-0">
+          <ArtBlock art={card.art} sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 200px" className="aspect-[2/3] w-full" />
+          <div className="flex min-h-16 items-center justify-center border-t-[length:var(--nb-border-base)] px-2 text-center">
+            <span className="p-xs font-bold uppercase tracking-wider">{card.label}</span>
           </div>
         </div>
-      ))}
-    </>
-  );
-};
+      </li>
+    ))}
+  </ul>
+);

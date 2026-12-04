@@ -66,7 +66,7 @@ const Contact = () => {
               <span className="p-xs uppercase tracking-[0.2em] text-muted-foreground">Email</span>
               <a
                 href="mailto:srikarchinthala@gmail.com"
-                className="p-base font-medium text-foreground hover:text-primary transition-colors w-fit"
+                className="p-base font-medium text-foreground hover:underline underline-offset-4 transition-colors w-fit"
               >
                 srikarchinthala@gmail.com
               </a>
@@ -75,7 +75,7 @@ const Contact = () => {
               <span className="p-xs uppercase tracking-[0.2em] text-muted-foreground">Phone</span>
               <a
                 href="tel:+918639704424"
-                className="p-base font-medium text-foreground hover:text-primary transition-colors w-fit"
+                className="p-base font-medium text-foreground hover:underline underline-offset-4 transition-colors w-fit"
               >
                 +91 86397 04424
               </a>
@@ -159,7 +159,7 @@ const Contact = () => {
             </CustomButton>
 
             {status === "success" && (
-              <p className="p-sm text-primary font-medium" role="status">
+              <p className="p-sm text-foreground font-bold" role="status">
                 Thanks — your message is on its way.
               </p>
             )}

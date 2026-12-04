@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
-import { Tomorrow, Indie_Flower, Space_Grotesk, Manrope } from "next/font/google";
+import { Tomorrow, Indie_Flower, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import SmoothScrollProvider from "@/providers/SmoothScrollProvider";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
-const barlowCondensed = Space_Grotesk({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-heading",
-});
-
-const inter = Manrope({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-space",
 });
 
 const dancingScript = Indie_Flower({
@@ -36,18 +30,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://upframe.vercel.app"
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "UPFRAME — Websites & apps, built by students",
+    default: "UPFRAME — Websites, apps and software",
     template: "%s | UPFRAME",
   },
   description:
-    "A small team of final-year B.Tech students from Bhimavaram building fast, modern websites and apps for real businesses.",
+    "Websites, apps and software for businesses. Built properly, launched fast, and looked after.",
   applicationName: "UPFRAME",
   keywords: [
     "UPFRAME",
     "web design",
     "web development",
     "Next.js agency",
-    "student developers",
+    "software development",
     "Bhimavaram",
     "brand identity",
   ],
@@ -64,15 +58,15 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "UPFRAME",
-    title: "UPFRAME — Websites & apps, built by students",
+    title: "UPFRAME — Websites, apps and software",
     description:
-      "A small team of final-year B.Tech students from Bhimavaram building fast, modern websites and apps for real businesses.",
+      "Websites, apps and software for businesses. Built properly, launched fast, and looked after.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UPFRAME — Websites & apps, built by students",
+    title: "UPFRAME — Websites, apps and software",
     description:
-      "Fast, modern websites and apps for real businesses — built by a small student team from Bhimavaram.",
+      "Websites, apps and software for businesses. Built properly, launched fast, and looked after.",
   },
 };
 
@@ -88,8 +82,7 @@ export default function RootLayout({
       className={cn(
         "h-full",
         "antialiased",
-        barlowCondensed.variable,
-        inter.variable,
+        spaceGrotesk.variable,
         dancingScript.variable,
         tomorrow.variable,
       )}
@@ -97,7 +90,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           storageKey="theme"
         >

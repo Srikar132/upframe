@@ -1,166 +1,27 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./tokens.css";
+
+/* Values come from design/tokens.json. Edit that file, then run `npm run tokens`. */
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-
 @theme inline {
-  --font-heading: var(--font-heading);
-  /* Barlow Condensed */
-  --font-sans: var(--font-sans);
-  /* Inter            */
+  --font-heading: var(--font-space);
+  --font-sans: var(--font-space);
   --font-cursive: var(--font-cursive);
   --font-tomorrow: var(--font-tomorrow);
-
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar-background);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
-  --color-background: var(--background);
-  --color-white: #ffffff;
-
-  /* ── Midnight Champagne custom tokens ── */
-  --color-gold: var(--gold);
-  --color-gold-muted: var(--gold-muted);
-  --color-gold-dim: var(--gold-dim);
-  --color-gold-foreground: var(--gold-foreground);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-surface-foreground: var(--surface-foreground);
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
 }
-
-:root {
-  --background: oklch(0.965 0.002 270); /* soft warm grey, not pure white */
-  --foreground: oklch(0.205 0.005 270); /* soft near-black */
-  --card: oklch(0.99 0 0); /* near-white, lifts off the grey bg */
-  --card-foreground: oklch(0.205 0.005 270);
-  --popover: oklch(0.99 0 0);
-  --popover-foreground: oklch(0.205 0.005 270);
-  --primary: oklch(0.54 0.18 285); /* refined violet, lower saturation */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.93 0.004 270);
-  --secondary-foreground: oklch(0.205 0.005 270);
-  --muted: oklch(0.93 0.004 270);
-  --muted-foreground: oklch(0.5 0.008 270);
-  --accent: oklch(0.93 0.004 270);
-  --accent-foreground: oklch(0.205 0.005 270);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.9 0.004 270);
-  --input: oklch(0.9 0.004 270);
-  --ring: oklch(0.54 0.18 285);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar-background: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.371 0 0);
-  --sidebar-primary: oklch(0.54 0.18 285);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.54 0.18 285);
-  --navbar-bg: rgba(255, 255, 255, 0.9);
-  --navbar-border: oklch(0.922 0 0 / 0.5);
-
-  /* ── Midnight Champagne brand tokens ── */
-  --gold: oklch(0.82 0.18 118); /* lime accent, darkened for contrast on light bg */
-  --gold-muted: oklch(0.85 0.12 118);
-  --gold-dim: oklch(0.72 0.15 118);
-  --gold-foreground: oklch(0.205 0.005 270); /* near-black text on lime */
-  --surface: oklch(0.93 0.004 270); /* light neutral surface, off --card */
-  --surface-raised: oklch(0.965 0.003 270);
-  --surface-foreground: oklch(0.205 0.005 270);
-}
-
-html.dark {
-  --navbar-bg: rgba(25, 25, 27, 0.9); /* zinc-800/90 */
-  --navbar-border: oklch(0.269 0 0 / 0.5);
-  --background: oklch(0.155 0.004 270); /* deep charcoal, not pure black */
-  --foreground: oklch(0.93 0.004 270); /* soft off-white, easier on the eyes */
-  --card: oklch(0.195 0.005 270);
-  --card-foreground: oklch(0.93 0.004 270);
-  --popover: oklch(0.195 0.005 270);
-  --popover-foreground: oklch(0.93 0.004 270);
-  --primary: oklch(0.62 0.17 285); /* refined violet, brighter for dark bg */
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.24 0.005 270);
-  --secondary-foreground: oklch(0.93 0.004 270);
-  --muted: oklch(0.24 0.005 270);
-  --muted-foreground: oklch(0.68 0.008 270);
-  --accent: oklch(0.24 0.005 270);
-  --accent-foreground: oklch(0.93 0.004 270);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.27 0.005 270);
-  --input: oklch(0.27 0.005 270);
-  --ring: oklch(0.62 0.17 285);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.62 0.17 285);
-  --chart-3: oklch(0.62 0.17 285);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar-background: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.93 0.004 270);
-  --sidebar-primary: oklch(0.62 0.17 285);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.24 0.005 270);
-  --sidebar-accent-foreground: oklch(0.93 0.004 270);
-  --sidebar-border: oklch(0.27 0.005 270);
-  --sidebar-ring: oklch(0.62 0.17 285);
-
-  /* ── Midnight Champagne brand tokens ── */
-  --gold: oklch(0.91 0.19 118); /* bright lime, reads well on dark bg */
-  --gold-muted: oklch(0.88 0.13 118);
-  --gold-dim: oklch(0.78 0.16 118);
-  --gold-foreground: oklch(0.18 0.02 118); /* near-black text on lime */
-  --surface: oklch(0.47 0.006 110); /* warm mid-grey pill, lifts off charcoal bg */
-  --surface-raised: oklch(0.53 0.006 110);
-  --surface-foreground: oklch(0.97 0.004 270); /* off-white text on grey surface */
-}
-
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
   }
 
   body {
@@ -177,31 +38,78 @@ html.dark {
   h4,
   h5,
   h6 {
-    @apply font-heading tracking-wide;
-  }
-
-
-  .font-cursive {
-    @apply font-cursive;
+    @apply font-heading;
+    letter-spacing: var(--type-tracking-heading);
   }
 
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
-
   }
-
-
 }
 
+/* ── Neubrutalism primitives ── */
+
+@utility nb-border {
+  border: var(--nb-border-base) solid var(--border);
+}
+
+@utility nb-border-thin {
+  border: var(--nb-border-thin) solid var(--border);
+}
+
+@utility nb-shadow-sm {
+  box-shadow: var(--nb-offset-sm) var(--nb-offset-sm) 0 var(--shadow-color);
+}
+
+@utility nb-shadow-md {
+  box-shadow: var(--nb-offset-md) var(--nb-offset-md) 0 var(--shadow-color);
+}
+
+@utility nb-shadow-lg {
+  box-shadow: var(--nb-offset-lg) var(--nb-offset-lg) 0 var(--shadow-color);
+}
+
+/* Interactive surface: lifts on hover, presses into its shadow. */
+@utility nb-press {
+  --nb-depth: var(--nb-offset-md);
+  box-shadow: var(--nb-depth) var(--nb-depth) 0 var(--shadow-color);
+  transition:
+    translate var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);
+
+  &:hover {
+    translate: calc(var(--nb-offset-lift) * -1) calc(var(--nb-offset-lift) * -1);
+    box-shadow: calc(var(--nb-depth) + var(--nb-offset-lift)) calc(var(--nb-depth) + var(--nb-offset-lift)) 0
+      var(--shadow-color);
+  }
+
+  &:active {
+    translate: var(--nb-depth) var(--nb-depth);
+    box-shadow: 0 0 0 var(--shadow-color);
+    transition-duration: var(--motion-press);
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+    translate: none;
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility nb-press-sm {
+  --nb-depth: var(--nb-offset-sm);
+}
 
 @layer utilities {
-
   .common-padding {
     @apply px-4 sm:px-6 lg:px-8;
   }
-
-
 
   .scrollbar-hide::-webkit-scrollbar {
     display: none !important;
@@ -211,68 +119,80 @@ html.dark {
     -ms-overflow-style: none !important;
     scrollbar-width: none !important;
   }
-
 }
 
-
 @layer components {
-
-
   section {
     @apply py-8 md:py-12 lg:py-16;
   }
 
   .section-header {
     @apply mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6;
+  }
 
-    .header-label {
-      @apply flex items-center gap-4 text-xs font-bold tracking-[0.2em] uppercase mb-2 text-foreground/60;
+  .header-label {
+    @apply flex items-center gap-4 font-bold uppercase mb-2 text-foreground;
+    font-size: var(--type-caption-size);
+    letter-spacing: var(--type-tracking-label);
 
-      &::before {
-        content: "";
-        @apply w-2.5 h-2.5 rounded-full bg-primary;
-      }
+    &::before {
+      content: "";
+      @apply size-3 rounded-full bg-primary nb-border-thin;
+    }
 
-      &::after {
-        content: "";
-        @apply w-32 h-[1px] bg-border;
-      }
+    &::after {
+      content: "";
+      @apply w-32 bg-border;
+      height: var(--nb-border-thin);
     }
   }
 
   /* ─── Typography ─── */
   h1 {
-    @apply font-black text-[2rem] leading-[0.92] md:text-[5.5rem] md:leading-[0.9] lg:text-[6rem] lg:leading-[0.88] xl:text-[7.5rem] xl:leading-[0.87];
+    font-size: var(--type-display-size);
+    line-height: var(--type-display-line);
+    font-weight: var(--type-display-weight);
   }
 
   h2 {
-    @apply font-black text-[2rem] leading-[0.95] md:text-[3.25rem] md:leading-[0.92] lg:text-[4.5rem] lg:leading-[0.9] xl:text-[5.5rem] xl:leading-[0.9] tracking-normal;
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-line);
+    font-weight: var(--type-h2-weight);
   }
 
   h3 {
-    @apply font-extrabold text-[2rem] leading-[0.94] md:text-[2.75rem] md:leading-[0.93] lg:text-[3.5rem] lg:leading-[0.92];
+    font-size: var(--type-h3-size);
+    line-height: var(--type-h3-line);
+    font-weight: var(--type-h3-weight);
   }
 
   h4 {
-    @apply font-bold text-[1.5rem] leading-[1.0] md:text-[1.875rem] md:leading-[1.0] lg:text-[2.25rem] lg:leading-[0.98];
+    font-size: var(--type-h4-size);
+    line-height: var(--type-h4-line);
+    font-weight: var(--type-h4-weight);
   }
 
   /* ─── Body / Paragraph ─── */
   .p-xl {
-    @apply text-[1rem] leading-[1.7] md:text-[1.125rem] md:leading-[1.75] lg:text-[1.25rem] lg:leading-[1.8];
+    font-size: var(--type-body-lg-size);
+    line-height: var(--type-body-lg-line);
   }
 
   .p-base {
-    @apply text-[0.875rem] leading-[1.7] md:text-[0.9375rem] md:leading-[1.75] lg:text-[1rem] lg:leading-[1.8];
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line);
   }
 
   .p-sm {
-    @apply text-[0.75rem] leading-[1.6] md:text-[0.8125rem] md:leading-[1.65] lg:text-[0.875rem] lg:leading-[1.7];
+    font-size: var(--type-small-size);
+    line-height: var(--type-small-line);
   }
 
   .p-xs {
-    @apply text-[0.6875rem] leading-[1.5] md:text-[0.75rem] md:leading-[1.55] lg:text-[0.8125rem] lg:leading-[1.6];
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-line);
   }
+
   /* ── Liquid Card ── */
   .liquid-card-container {
     @apply relative overflow-visible border-none bg-transparent shadow-none p-0 gap-0 ring-0;

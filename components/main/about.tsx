@@ -1,59 +1,38 @@
-"use client";
-import Image from "next/image";
+import { Users } from "lucide-react";
+import ArtBlock, { type Art } from "@/components/shared/art-block";
+import Starburst from "@/components/shared/starburst";
 import CustomButton from "@/components/ui/custom-button";
 
-const About = () => {
-  return (
-    <section id="about" className="section bg-foreground text-background min-h-screen flex items-center rounded-2xl!">
-      <div className="w-full max-w-7xl common-padding mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-32 items-center">
+// Set `image` to "/about/team.jpg" (a real photo, preferred) or "/about/workspace.png".
+const aboutArt: Art = { color: "lilac", icon: Users, alt: "The UPFRAME workspace" };
 
-        {/* Left: Image Stack */}
-        <div className="relative order-2 lg:order-1">
-          <div className="relative rounded-[3rem] overflow-hidden aspect-[4/5] md:aspect-[3/2] lg:aspect-[4/5] border border-background/10 shadow-2xl">
-            <Image
-              src="https://images.unsplash.com/photo-1582005450386-52b25f82d9bb?q=75&w=1600&auto=format&fit=crop"
-              alt="Our team collaborating in the studio"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover brightness-90 contrast-110"
-            />
-          </div>
-
-        </div>
-
-        {/* Right: Content Column */}
-        <div className="flex flex-col gap-10 order-1 lg:order-2">
-          {/* Reusing section-header pattern */}
-          <div className="section-header !flex-col !items-start !mb-0 !gap-4">
-            <div className="header-label text-background/50 ">
-              About Us
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] tracking-tight">
-              A student team that <br className="hidden md:block" /> builds like a studio
-            </h2>
-          </div>
-
-          <div className="flex flex-col gap-8 max-w-xl">
-            <p className="text-lg md:text-xl text-background/70 leading-relaxed font-medium">
-              We&rsquo;re final-year B.Tech students from Bhimavaram who got tired of
-              building things only for marks. Upframe is where we build for real —
-              websites, apps and tools that go live and get used every day.
-            </p>
-            <p className="text-base md:text-lg text-background/50 leading-relaxed">
-              We keep the team small on purpose. You talk to the people actually
-              writing the code and pushing the pixels — no account managers, no
-              hand-offs, no runaround. Just work we&rsquo;re proud to put our name on.
-            </p>
-          </div>
-
-          <CustomButton href="/contactus" className="w-fit">
-            Contact Us
-          </CustomButton>
-        </div>
-
+const About = () => (
+  <section
+    id="about"
+    className="w-full border-y-[length:var(--nb-border-base)] bg-coral py-16 md:py-24 dark:bg-background"
+  >
+    <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 common-padding lg:grid-cols-2 lg:gap-16">
+      {/* Text first in reading order, right column on desktop */}
+      <div className="flex flex-col items-start gap-6 rounded-xl bg-card p-6 text-card-foreground nb-border nb-shadow-lg md:p-12 lg:order-2">
+        <div className="header-label">About us</div>
+        <h2>A small studio, close to your project</h2>
+        <p className="p-xl">
+          UPFRAME builds websites, apps and tools for businesses from Bhimavaram. We care about work that goes live and
+          gets used every day.
+        </p>
+        <p className="p-base text-muted-foreground">
+          We keep the team small on purpose. You talk to the people writing the code and designing the screens, with no
+          account managers and no hand-offs.
+        </p>
+        <CustomButton href="/contactus">Contact us</CustomButton>
       </div>
-    </section>
-  );
-};
+
+      <div className="relative rounded-xl bg-card p-3 nb-border nb-shadow-lg sm:p-4 lg:order-1">
+        <ArtBlock art={aboutArt} sizes="(max-width: 1023px) 100vw, 600px" className="aspect-[4/5] rounded-lg nb-border" />
+        <Starburst className="absolute -top-6 -right-2 size-14 fill-orange sm:-right-6 sm:size-20" />
+      </div>
+    </div>
+  </section>
+);
 
 export default About;

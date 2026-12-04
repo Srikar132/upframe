@@ -1,59 +1,85 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import { useRef } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { MonitorSmartphone } from "lucide-react";
+import ArtBlock, { type Art } from "@/components/shared/art-block";
+import Starburst from "@/components/shared/starburst";
 import CustomButton from "@/components/ui/custom-button";
+import tokens from "@/design/tokens.json";
+
+// Set `image` to "/hero/hero.webp" once the artwork exists (docs/image-prompts.md).
+const heroArt: Art = {
+  color: "lilac",
+  icon: MonitorSmartphone,
+  alt: "Illustration of a website shown on a laptop and a phone",
+};
 
 const HeroSection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from("[data-reveal]", {
+          autoAlpha: 0,
+          y: parseFloat(tokens.motion.revealOffset),
+          duration: parseFloat(tokens.motion.reveal) / 1000,
+          stagger: parseFloat(tokens.motion.stagger) / 1000,
+          ease: tokens.motion.gsapEase,
+          clearProps: "all",
+        });
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section id="home" className="relative min-h-[100svh] w-full overflow-hidden bg-background flex flex-col items-center justify-center pt-20">
-      {/* Smoke edge accents (light theme only) */}
-      <div className="absolute -left-18 top-0 bottom-0 w-[200px] md:w-[300px] pointer-events-none opacity-60 dark:hidden">
-        <Image src="/hero/smoke-left.png" alt="" fill sizes="300px" className="object-contain object-left" />
-      </div>
-      <div className="absolute -right-20 top-30 bottom-0 w-[200px] md:w-[300px] pointer-events-none opacity-60 dark:hidden">
-        <Image src="/hero/smoke-right.png" alt="" fill sizes="300px" className="object-contain object-right" />
-      </div>
+    <section
+      id="home"
+      ref={sectionRef}
+      className="relative flex min-h-[100svh] w-full items-center overflow-hidden border-b-[length:var(--nb-border-base)] bg-yellow pt-28 pb-16 text-ink md:pt-36 lg:pt-36 lg:pb-16 dark:bg-background dark:text-foreground"
+    >
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 common-padding lg:grid-cols-12">
+        {/* Headline and actions */}
+        <div className="flex flex-col gap-8 lg:col-span-7">
+          <div data-reveal className="relative">
+            <h1>
+              <span className="block rounded-lg bg-card px-5 pt-8 pb-16 text-card-foreground nb-border sm:mr-12 sm:px-8 sm:pt-10 sm:pb-20">
+                We design &amp; build
+              </span>{" "}
+              <span className="relative -mt-10 mr-1 ml-3 block rounded-lg bg-lilac px-4 py-4 text-ink nb-border nb-shadow-lg sm:mr-2 sm:ml-6 sm:px-6">
+                digital products
+              </span>
+            </h1>
+            <Starburst className="absolute -top-6 -left-3 size-14 fill-orange sm:-left-6 sm:size-20" />
+          </div>
 
-      {/* ── Main content ── */}
-      <div className="relative z-20 w-full max-w-7xl mx-auto common-padding flex flex-col items-center text-center gap-6 md:gap-8">
-        {/* Headline */}
-        <h1 className="max-w-5xl text-foreground tracking-tight text-[clamp(3rem,14vw,4.5rem)] leading-[0.95] md:text-[5.5rem] md:leading-[0.9] lg:text-[6rem] lg:leading-[0.88] xl:text-[7.5rem] xl:leading-[0.87]">
-          We design &amp; build <br className="hidden md:block" />
-          <span className="text-primary">digital products</span>
-        </h1>
+          <p data-reveal className="max-w-xl p-xl font-medium">
+            Websites, apps and software for businesses. Built properly, launched fast, and looked after.
+          </p>
 
-        {/* Supporting copy */}
-        <p className="p-xl max-w-2xl text-foreground/60 font-medium">
-          We&rsquo;re a small crew of final-year B.Tech students who build fast,
-          modern websites and apps for real businesses — and we treat your
-          project like it&rsquo;s our own.
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 mt-2">
-          <CustomButton href="/contactus">Start a Project</CustomButton>
-          <Link
-            href="/#portfolio"
-            className="group relative inline-flex items-center gap-2 p-sm font-bold uppercase tracking-widest text-foreground/70 hover:text-foreground transition-colors"
-          >
-            See Our Work
-            <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-            <span className="absolute left-0 -bottom-1 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-          </Link>
-        </div>
-      </div>
-
-      {/* ── Bottom info bar ── */}
-      <div className="absolute bottom-5 left-0 right-0 z-30 w-full max-w-7xl mx-auto common-padding flex justify-between items-end">
-        <div className="flex flex-col gap-2">
-          <span className="p-xs uppercase tracking-[0.3em] text-foreground/60">Scroll to explore</span>
-          <div className="w-px h-10 bg-gradient-to-b from-primary/50 to-transparent" />
+          <div data-reveal className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+            <CustomButton href="/contactus">Start a project</CustomButton>
+            <CustomButton href="/#portfolio" className="bg-card text-card-foreground">
+              See our work
+            </CustomButton>
+          </div>
         </div>
 
-        <p className="hidden md:block text-foreground/30 p-xs font-bold tracking-[0.2em] uppercase text-right leading-relaxed">
-          Built by students. <br /> Shipped like professionals.
-        </p>
+        {/* Hero artwork */}
+        <div data-reveal className="lg:col-span-5">
+          <div className="rounded-lg bg-card p-3 nb-border nb-shadow-lg sm:p-4">
+            <ArtBlock
+              art={heroArt}
+              eager
+              sizes="(max-width: 1023px) 100vw, 40vw"
+              className="aspect-[3/2] rounded-md nb-border lg:aspect-square"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { List, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,13 +8,13 @@ import Menu from "./menu";
 import { ThemeToggle } from "./theme-toggle";
 import CustomButton from "@/components/ui/custom-button";
 import { useLenis } from "@/providers/SmoothScrollProvider";
-import gsap from "gsap";
+import { cn } from "@/lib/utils";
 
 const Navbar = () => {
     const [menuOpen, setMenuOpen] = useState(false);
-    const navRef = useRef<HTMLElement>(null);
+    const [hidden, setHidden] = useState(false);
     const lastScrollY = useRef(0);
-    const isHidden = useRef(false);
+    const closeMenu = useCallback(() => setMenuOpen(false), []);
     const lenis = useLenis();
 
     // Lock scroll while the mobile menu is open
@@ -30,54 +30,45 @@ const Navbar = () => {
             const scrollingDown = currentScrollY > lastScrollY.current;
 
             if (scrollingDown && currentScrollY > 150) {
-                if (!isHidden.current) {
-                    gsap.to(navRef.current, {
-                        y: "-150%",
-                        duration: 0.5,
-                        ease: "power3.inOut"
-                    });
-                    isHidden.current = true;
-                }
+                setHidden(true);
             } else if (!scrollingDown || currentScrollY < 50) {
-                if (isHidden.current) {
-                    gsap.to(navRef.current, {
-                        y: "0%",
-                        duration: 0.5,
-                        ease: "power3.out"
-                    });
-                    isHidden.current = false;
-                }
+                setHidden(false);
             }
             lastScrollY.current = currentScrollY;
         };
 
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     return (
         <>
             <nav
-                ref={navRef}
-                className={`w-full fixed top-6 left-0 px-4 will-change-transform ${menuOpen ? "z-[70]" : "z-50"}`}
+                aria-label="Main"
+                onFocus={() => setHidden(false)}
+                className={cn(
+                    "fixed top-4 left-0 w-full px-4 transition-transform duration-500 motion-reduce:transition-none md:top-6",
+                    menuOpen ? "z-[70]" : "z-50",
+                    hidden && !menuOpen && "-translate-y-[160%]"
+                )}
             >
-                <div className="max-w-7xl mx-auto h-16 md:h-20 bg-[var(--navbar-bg)] border border-[var(--navbar-border)] backdrop-blur-xl rounded-full flex items-center justify-between px-6 md:px-8 shadow-2xl transition-all duration-500">
+                <div className="mx-auto flex h-16 max-w-7xl items-center justify-between rounded-lg bg-card px-3 text-card-foreground nb-border nb-shadow-md md:h-20 md:px-5">
 
                     {/* LEFT - LOGO */}
-                    <Link href="/#home" className="flex items-center gap-2 group">
-                        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center font-black text-primary-foreground transition-transform duration-500">
+                    <Link href="/#home" className="flex min-h-11 items-center gap-3 rounded-sm">
+                        <span className="flex size-11 items-center justify-center rounded-sm bg-yellow font-bold text-ink nb-border-thin">
                             UF
-                        </div>
-                        <span className="font-bold text-xl tracking-tight text-foreground hidden md:block">UPFRAME</span>
+                        </span>
+                        <span className="hidden text-xl font-bold tracking-tight sm:block">UPFRAME</span>
                     </Link>
 
                     {/* CENTER - LINKS */}
-                    <div className="hidden lg:flex items-center gap-10">
+                    <div className="hidden items-center gap-2 lg:flex">
                         {["Home", "Services", "Portfolio", "About"].map((item) => (
                             <Link
                                 key={item}
                                 href={`/#${item.toLowerCase()}`}
-                                className="text-sm font-medium text-foreground/60 hover:text-foreground transition-colors"
+                                className="flex min-h-11 items-center rounded-sm px-4 text-sm font-bold underline-offset-8 hover:underline hover:decoration-2"
                             >
                                 {item}
                             </Link>
@@ -85,19 +76,19 @@ const Navbar = () => {
                     </div>
 
                     {/* RIGHT - CTA & MENU */}
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                         <ThemeToggle />
-                        <CustomButton href="/contactus" className="hidden md:flex">
-                            CONTACT US
+                        <CustomButton href="/contactus" className="hidden min-h-11 px-5 py-2 nb-press-sm lg:inline-flex">
+                            Start a project
                         </CustomButton>
 
                         <Button
                             onClick={() => setMenuOpen(!menuOpen)}
-                            variant="ghost"
+                            variant="default"
                             size="icon"
                             aria-label={menuOpen ? "Close menu" : "Open menu"}
                             aria-expanded={menuOpen}
-                            className="text-foreground hover:bg-foreground/10 rounded-full lg:hidden"
+                            className="size-11 lg:hidden"
                         >
                             {menuOpen ? <X className="size-5" /> : <List className="size-5" />}
                         </Button>
@@ -105,7 +96,7 @@ const Navbar = () => {
                 </div>
             </nav>
 
-            <Menu open={menuOpen} onClose={() => setMenuOpen(false)} />
+            <Menu open={menuOpen} onClose={closeMenu} />
         </>
     );
 };

@@ -1,151 +1,111 @@
 "use client";
+
 import { useRef } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Bot, Lightbulb, Megaphone, MonitorSmartphone, ShieldCheck } from "lucide-react";
+import ArtBlock, { type Art } from "@/components/shared/art-block";
 import CustomButton from "@/components/ui/custom-button";
+import tokens from "@/design/tokens.json";
 import { cn } from "@/lib/utils";
-import { ArrowUpRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface Service {
     title: string;
     description: string;
-    image: string;
     href: string;
+    art: Art;
     /** grid placement */
     className?: string;
-    /** horizontal layout — text left, image right */
+    /** horizontal layout — text left, art right */
     horizontal?: boolean;
 }
 
+// To add artwork, set `art.image`, for example "/services/brand.png".
 const services: Service[] = [
     {
         title: "Brand Identity",
         description:
             "A full visual identity — logo, colours and type — that makes your product look established from day one.",
-        image: "https://images.unsplash.com/photo-1622737133809-d95047b9e673?q=75&w=1600&auto=format&fit=crop",
         href: "/contactus",
+        art: { color: "yellow", icon: Lightbulb, alt: "Illustration of a design desk with swatches and a business card" },
         className: "md:row-span-2",
     },
     {
         title: "Startup Websites & Apps",
         description:
             "A great product still gets ignored without a solid site. We build fast, modern web apps that make early-stage startups look ready.",
-        image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=75&w=1600&auto=format&fit=crop",
         href: "/contactus",
+        art: { color: "lilac", icon: MonitorSmartphone, alt: "Illustration of a laptop and a phone with matching layouts" },
         className: "md:col-span-1 lg:col-span-2",
         horizontal: true,
     },
     {
         title: "Digital Marketing Campaigns",
-        description:
-            "Campaigns built on what we'd actually click — clear, honest and made to convert.",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=75&w=1600&auto=format&fit=crop",
+        description: "Campaigns built on what we'd actually click — clear, honest and made to convert.",
         href: "/contactus",
+        art: { color: "coral", icon: Megaphone, alt: "Illustration of a megaphone with speech bubbles" },
     },
     {
         title: "AI Integrations",
-        description:
-            "We're engineers first. We wire in AI where it genuinely helps, and skip it where it's just hype.",
-        image: "https://images.unsplash.com/photo-1773332585788-9104ec6f38ef?q=75&w=1600&auto=format&fit=crop",
+        description: "We're engineers first. We wire in AI where it genuinely helps, and skip it where it's just hype.",
         href: "/contactus",
+        art: { color: "lime", icon: Bot, alt: "Illustration of a robot head connected to an app window" },
     },
     {
         title: "Data Security",
         description:
             "Sensible, solid protection for your data and your users — built in from the start, not bolted on later.",
-        image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=75&w=1600&auto=format&fit=crop",
         href: "/contactus",
+        art: { color: "orange", icon: ShieldCheck, alt: "Illustration of a shield, padlock and server stack" },
         className: "md:col-span-2 lg:col-span-3",
         horizontal: true,
     },
 ];
 
 /* ─── Service Card ──────────────────────────────────────── */
-const ServiceCard = ({
-    service,
-    index,
-}: {
-    service: Service;
-    index: number;
-}) => {
-    const { title, description, image, href, className, horizontal } = service;
+const ServiceCard = ({ service, index }: { service: Service; index: number }) => {
+    const { title, description, href, art, className, horizontal } = service;
 
     return (
-        <Link
-            href={href}
-            className={cn(
-                "service-card group relative block overflow-hidden rounded-[2rem] opacity-0",
-                "bg-card ring-1 ring-border transition-all duration-500",
-                "hover:ring-primary/40 hover:shadow-xl hover:shadow-primary/5",
-                className
-            )}
-        >
-            {/* Arrow */}
-            <Button
-                size="icon"
-                variant="ghost"
+        // the wrapper takes the scroll reveal, the link takes the hover and press
+        <div className={cn("service-card", className)}>
+            <Link
+                href={href}
                 className={cn(
-                    "absolute top-5 right-5 z-20 rounded-full shrink-0 text-foreground",
-                    "bg-foreground/5 backdrop-blur-sm",
-                    "transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground"
+                    "group flex h-full min-h-[380px] flex-col overflow-hidden rounded-lg bg-card text-card-foreground nb-border nb-press",
+                    horizontal && "md:flex-row"
                 )}
-                aria-label={`View ${title}`}
             >
-                <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                <div className={cn("flex flex-col gap-4 p-6 md:p-8", horizontal && "md:w-[45%] md:shrink-0")}>
+                    <div className="flex items-center justify-between gap-4">
+                        <span className="rounded-sm bg-background px-3 py-1 p-xs font-bold text-foreground nb-border-thin">
+                            {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                            aria-hidden="true"
+                            className="flex size-11 items-center justify-center rounded-md bg-primary text-primary-foreground nb-border-thin"
+                        >
+                            <ArrowUpRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" />
+                        </span>
+                    </div>
+                    <h4>{title}</h4>
+                    <p className="p-sm text-muted-foreground">{description}</p>
+                </div>
+
+                <ArtBlock
+                    art={art}
+                    sizes={horizontal ? "(max-width: 767px) 100vw, 55vw" : "(max-width: 767px) 100vw, 33vw"}
+                    className={cn(
+                        "m-3 mt-0 min-h-[220px] flex-1 rounded-md nb-border md:m-4 md:mt-0",
+                        horizontal && "md:mt-4 md:ml-0 md:min-h-0"
+                    )}
                 />
-            </Button>
-
-            <div
-                className={cn(
-                    "flex h-full min-h-[380px]",
-                    horizontal ? "flex-col md:flex-row" : "flex-col"
-                )}
-            >
-                {/* Text */}
-                <div
-                    className={cn(
-                        "flex flex-col gap-3 p-7 md:p-8",
-                        horizontal && "md:w-[45%] md:shrink-0 md:justify-between"
-                    )}
-                >
-                    <span className="p-xs font-bold tracking-[0.25em] text-muted-foreground">
-                        {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h4 className="font-black leading-tight tracking-tight text-foreground pr-10">
-                        {title}
-                    </h4>
-                    <p className="p-sm text-muted-foreground leading-relaxed">
-                        {description}
-                    </p>
-                </div>
-
-                {/* Image — consistent cover treatment on every card */}
-                <div
-                    className={cn(
-                        "relative flex-1 overflow-hidden",
-                        horizontal
-                            ? "min-h-[220px] md:min-h-0 m-3 md:m-4 md:ml-0 rounded-[1.4rem]"
-                            : "min-h-[220px] m-3 md:m-4 mt-0 md:mt-0 rounded-[1.4rem]"
-                    )}
-                >
-                    <Image
-                        src={image}
-                        alt={title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                    />
-                </div>
-            </div>
-        </Link>
+            </Link>
+        </div>
     );
 };
 
@@ -156,25 +116,22 @@ const OurServices = () => {
 
     useGSAP(
         () => {
-            const cards = gsap.utils.toArray<HTMLElement>(".service-card");
-            gsap.fromTo(
-                cards,
-                { y: 60, autoAlpha: 0, scale: 0.96 },
-                {
-                    y: 0,
-                    autoAlpha: 1,
-                    scale: 1,
-                    duration: 1.0,
-                    stagger: 0.12,
-                    ease: "expo.out",
+            const mm = gsap.matchMedia();
+            mm.add("(prefers-reduced-motion: no-preference)", () => {
+                gsap.from(".service-card", {
+                    autoAlpha: 0,
+                    y: parseFloat(tokens.motion.revealOffset),
+                    duration: parseFloat(tokens.motion.reveal) / 1000,
+                    stagger: parseFloat(tokens.motion.stagger) / 1000,
+                    ease: tokens.motion.gsapEase,
+                    clearProps: "all",
                     scrollTrigger: {
                         trigger: containerRef.current,
                         start: "top 85%",
-                        toggleActions: "play none none none",
                         once: true,
                     },
-                }
-            );
+                });
+            });
         },
         { scope: sectionRef }
     );
@@ -185,9 +142,8 @@ const OurServices = () => {
             <div className="section-header">
                 <div className="flex flex-col gap-2">
                     <div className="header-label">Our Services</div>
-                    <h2 className="font-black max-w-3xl leading-[1.05] tracking-tight text-foreground text-[1.5rem] md:text-[1.875rem] lg:text-[2.25rem]">
-                        Everything we can{" "}
-                        <br className="hidden md:block" />
+                    <h2 className="max-w-3xl">
+                        Everything we can <br className="hidden md:block" />
                         build for you
                     </h2>
                 </div>
@@ -197,10 +153,7 @@ const OurServices = () => {
             </div>
 
             {/* Bento Grid */}
-            <div
-                ref={containerRef}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5"
-            >
+            <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                 {services.map((service, index) => (
                     <ServiceCard key={service.title} service={service} index={index} />
                 ))}
